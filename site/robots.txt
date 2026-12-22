@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hueshifter.github.io/bitware-pages/sitemap-index.xml

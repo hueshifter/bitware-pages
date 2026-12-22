@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page Not Found | Bitware Interactive</title><meta name="description" content="The requested page is missing from this issue."><meta name="theme-color" content="#ede6d6"><script>
+      (() => {
+        const key = 'bitware-theme';
+        const root = document.documentElement;
+        const color = document.querySelector('meta[name="theme-color"]');
+        const lightColor = color.content;
+
+        function applyTheme(dark) {
+          root.dataset.theme = dark ? 'dark' : 'light';
+          color.content = dark ? '#22211f' : lightColor;
+          const toggle = document.getElementById('theme-toggle');
+          if (toggle) {
+            toggle.setAttribute('aria-pressed', String(dark));
+            toggle.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+          }
+        }
+
+        // Restore the palette before the first paint, including on static article pages.
+        function restoreTheme() {
+          try {
+            applyTheme(localStorage.getItem(key) === 'dark');
+          } catch {
+            applyTheme(root.dataset.theme === 'dark');
+          }
+        }
+        restoreTheme();
+        document.addEventListener('DOMContentLoaded', () => {
+          const toggle = document.getElementById('theme-toggle');
+          applyTheme(root.dataset.theme === 'dark');
+          toggle.hidden = false;
+          toggle.addEventListener('click', () => {
+            applyTheme(root.dataset.theme !== 'dark');
+            try {
+              localStorage.setItem(key, root.dataset.theme);
+            } catch {
+              // The switch still works when storage is blocked.
+            }
+          });
+        });
+        window.addEventListener('pageshow', (event) => {
+          if (event.persisted) restoreTheme();
+        });
+      })();
+    </script><meta name="robots" content="noindex"><link rel="icon" type="image/png" href="/bitware-pages/images/branding/mark.png"><meta property="og:title" content="Page Not Found | Bitware Interactive"><meta property="og:description" content="The requested page is missing from this issue."><meta property="og:site_name" content="Bitware Interactive"><meta property="og:type" content="website"><meta property="og:image" content="https://hueshifter.github.io/bitware-pages/images/branding/issue-01.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="/bitware-pages/_astro/Page.BHl5nOK5.css"></head><body><a class="skip" href="#main">Skip to content</a><div class="sheet"><header data-astro-cid-v3lsk6py><div class="mast" data-astro-cid-v3lsk6py><a class="wordmark" href="/bitware-pages/" style="--wordmark: url(&quot;/bitware-pages/images/branding/wordmark.png&quot;)" data-astro-cid-qisgtjgl><img src="/bitware-pages/images/branding/wordmark.png" width="1164" height="284" alt="Bitware Interactive" data-astro-cid-qisgtjgl></a><p data-astro-cid-v3lsk6py>Relive the past, one byte a time</p><div class="meta issue" data-astro-cid-v3lsk6py><b data-astro-cid-v3lsk6py>Issue No. 001</b><span data-astro-cid-v3lsk6py>December 2026</span></div><div class="barcode" aria-hidden="true" data-astro-cid-v3lsk6py></div><button id="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden data-astro-cid-v3lsk6py><span class="icon moon" aria-hidden="true" data-astro-cid-ccg5yoga></span><span class="icon sun" aria-hidden="true" data-astro-cid-ccg5yoga></span></button></div><div class="menu" data-astro-cid-v3lsk6py><nav aria-label="Main" data-astro-cid-yxete6jp><a href="/bitware-pages/" data-astro-cid-yxete6jp>Home</a><a href="/bitware-pages/games/" data-astro-cid-yxete6jp>Video Games</a><a href="/bitware-pages/zines/" data-astro-cid-yxete6jp>Zines</a><a href="/bitware-pages/about/" data-astro-cid-yxete6jp>About</a><a href="/bitware-pages/work-with-us/" data-astro-cid-yxete6jp>Work with us</a><a href="/bitware-pages/contact/" data-astro-cid-yxete6jp>Contact</a></nav></div></header><main id="main"><div class="page-heading"><div class="meta label">Error 404</div><h1>A missing page</h1><p class="lead">We couldn’t find that page in this issue.</p></div><a class="action" href="/bitware-pages/">Back to the cover</a></main><footer data-astro-cid-jo6i4kqk><div class="line" data-astro-cid-jo6i4kqk><a class="wordmark" href="/bitware-pages/" style="--wordmark: url(&quot;/bitware-pages/images/branding/wordmark.png&quot;)" data-astro-cid-qisgtjgl><img src="/bitware-pages/images/branding/wordmark.png" width="1164" height="284" alt="Bitware Interactive" data-astro-cid-qisgtjgl></a><nav aria-label="Footer" data-astro-cid-yxete6jp><a href="/bitware-pages/" data-astro-cid-yxete6jp>Home</a><a href="/bitware-pages/games/" data-astro-cid-yxete6jp>Video Games</a><a href="/bitware-pages/zines/" data-astro-cid-yxete6jp>Zines</a><a href="/bitware-pages/about/" data-astro-cid-yxete6jp>About</a><a href="/bitware-pages/work-with-us/" data-astro-cid-yxete6jp>Work with us</a><a href="/bitware-pages/contact/" data-astro-cid-yxete6jp>Contact</a></nav></div><div class="line meta" data-astro-cid-jo6i4kqk><span data-astro-cid-jo6i4kqk>© 2026 Bitware Interactive / Uruguay</span><a href="mailto:bitware.int@gmail.com" data-astro-cid-jo6i4kqk>bitware.int@gmail.com</a></div></footer></div></body></html>
